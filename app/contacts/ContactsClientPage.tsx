@@ -96,7 +96,7 @@ export default function ContactsClientPage() {
 
       <section className="relative min-h-screen overflow-hidden">
         <Image
-          src="/chillarka2.jpg"
+          src="/au-nature/kushtata-otpred.jpeg"
           alt="Къща за гости Au Nature в Троянския Балкан"
           fill
           priority
@@ -207,8 +207,8 @@ export default function ContactsClientPage() {
 
           <div className="reveal reveal-right relative h-[440px] overflow-hidden rounded-[2rem] shadow-xl">
             <Image
-              src="/troyanhotelparzalka.jpg"
-              alt="Дворът на къща за гости Au Nature"
+              src="/au-nature/dvor-hamak.jpeg"
+              alt="Зеленият двор на къща за гости Au Nature"
               fill
               className="object-cover transition duration-700 hover:scale-105"
             />

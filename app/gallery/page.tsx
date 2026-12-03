@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.aunaturetroyanhotel.com/galeria1.jpeg",
-        width: 1200,
-        height: 630,
+        url: "https://www.aunaturetroyanhotel.com/au-nature/salon-divan.jpeg",
+        width: 1448,
+        height: 1086,
         alt: "Галерия на Au Nature Guest House в Троянския Балкан",
       },
     ],
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     title: "Галерия | Au Nature Guest House",
     description:
       "Снимки на къща за гости Au Nature — стаи, басейн, двор и места за отдих.",
-    images: ["https://www.aunaturetroyanhotel.com/galeria1.jpeg"],
+    images: ["https://www.aunaturetroyanhotel.com/au-nature/salon-divan.jpeg"],
   },
 }
 

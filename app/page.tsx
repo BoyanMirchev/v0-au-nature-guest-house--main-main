@@ -16,9 +16,9 @@ const jsonLd = {
       "telephone": "+359877133188",
       "email": "szp@abv.bg",
       "image": [
-        "https://www.aunaturetroyanhotel.com/kushtata.jpg",
-        "https://www.aunaturetroyanhotel.com/troyanhotel2.jpg",
-        "https://www.aunaturetroyanhotel.com/basein1.jpeg"
+        "https://www.aunaturetroyanhotel.com/au-nature/kushtata-otpred.jpeg",
+        "https://www.aunaturetroyanhotel.com/au-nature/dvor-hamak.jpeg",
+        "https://www.aunaturetroyanhotel.com/au-nature/dzhakuzi-den.jpeg"
       ],
       "address": {
         "@type": "PostalAddress",
@@ -160,9 +160,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.aunaturetroyanhotel.com/kushtata.jpg",
-        width: 1200,
-        height: 630,
+        url: "https://www.aunaturetroyanhotel.com/au-nature/kushtata-otpred.jpeg",
+        width: 1448,
+        height: 1086,
         alt: "Къща за гости в Троян, Троянски Балкан",
       },
     ],
@@ -171,7 +171,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Къща за гости в Троян",
     description: "Къща за гости в Троян - най-добрата къща за гости в Троян. Басейн, барбекю, билярд. Резервирайте!",
-    images: ["https://www.aunaturetroyanhotel.com/kushtata.jpg"],
+    images: ["https://www.aunaturetroyanhotel.com/au-nature/kushtata-otpred.jpeg"],
   },
   alternates: {
     canonical: "https://www.aunaturetroyanhotel.com",

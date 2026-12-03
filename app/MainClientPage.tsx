@@ -13,12 +13,12 @@ const experiences = [
   {
     title: "Отдих",
     text: "Място за бавно утро, дълги вечери и истинско презареждане.",
-    image: "/basein1.jpeg",
+    image: "/au-nature/dvor-hamak.jpeg",
   },
   {
     title: "Уют",
     text: "Топла атмосфера, детайли и усещане за дом сред природата.",
-    image: "/troyanhotel2.jpg",
+    image: "/au-nature/salon-vecher.jpeg",
   },
 ]
 
@@ -26,17 +26,17 @@ const rooms = [
   {
     title: "Уютни стаи",
     text: "Комфортно настаняване с всичко необходимо за спокойна почивка.",
-    image: "/morskitaini1_2.jpg",
+    image: "/au-nature/masa-cvetya.jpeg",
   },
   {
     title: "Салон за хранене",
     text: "Просторно място за споделени вечери, разговори и специални поводи.",
-    image: "/salon.jpg",
+    image: "/au-nature/salon-trapezaria.jpeg",
   },
   {
     title: "Градина и тераса",
     text: "Външно пространство за сутрешно кафе, отдих и гледка към природата.",
-    image: "/troyanhoteldvor.jpeg",
+    image: "/au-nature/veranda-ratan.jpeg",
   },
 ]
 
@@ -89,13 +89,13 @@ const unavailablePeriods = [
 ]
 
 const galleryImages = [
-  "/kushtata.jpg",
-  "/troyanhotel2.jpg",
-  "/basein1.jpeg",
+  "/au-nature/kushtata-otpred.jpeg",
+  "/au-nature/dvor-hamak.jpeg",
+  "/au-nature/dzhakuzi-den.jpeg",
   "/gledka.jpg",
-  "/troyanhotel1.jpeg",
-  "/chaduri.jpg",
-  "/troyanhotelveranda.jpg",
+  "/au-nature/salon-trapezaria.jpeg",
+  "/au-nature/veranda-ratan.jpeg",
+  "/au-nature/dzhakuzi-nosht.jpeg",
 ]
 
 function getNights(checkIn: string, checkOut: string) {
@@ -197,8 +197,8 @@ export default function MainClientPage() {
 
       <section className="relative min-h-screen overflow-hidden">
         <Image
-          src="/kushtata.jpg"
-          alt="Au Nature Guest House"
+          src="/au-nature/kushtata-otpred.jpeg"
+          alt="Къща за гости Au Nature, обградена от зеленина"
           fill
           priority
           className="object-cover"
@@ -255,8 +255,8 @@ export default function MainClientPage() {
 
           <div className="reveal reveal-right relative h-[620px] overflow-hidden rounded-[2rem] shadow-xl">
             <Image
-              src="/troyanhotel2.jpg"
-              alt="Къща за гости Au Nature"
+              src="/au-nature/dzhakuzi-besedka.jpeg"
+              alt="Беседка с джакузи в двора на Au Nature"
               fill
               className="object-cover"
             />

@@ -64,9 +64,9 @@ export const metadata: Metadata = {
     locale: "bg_BG",
     images: [
       {
-        url: "/kushtata.jpg",
-        width: 1200,
-        height: 630,
+        url: "/au-nature/kushtata-otpred.jpeg",
+        width: 1448,
+        height: 1086,
         alt: "Au Nature Guest House - Къща за гости Троян",
       },
     ],
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     title: "Къща за гости Троян | Au Nature Guest House",
     description:
       "Планинска къща за гости в Троянския Балкан. Резервирайте престой сред природа и спокойствие.",
-    images: ["/kushtata.jpg"],
+    images: ["/au-nature/kushtata-otpred.jpeg"],
   },
   robots: {
     index: true,
@@ -106,8 +106,8 @@ const lodgingJsonLd = {
   telephone: "+359877133188",
   email: "szp@abv.bg",
   image: [
-    "https://www.aunaturetroyanhotel.com/kushtata.jpg",
-    "https://www.aunaturetroyanhotel.com/troyanhotel2.jpg",
+    "https://www.aunaturetroyanhotel.com/au-nature/kushtata-otpred.jpeg",
+    "https://www.aunaturetroyanhotel.com/au-nature/dvor-hamak.jpeg",
   ],
   address: {
     "@type": "PostalAddress",

@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.aunaturetroyanhotel.com/kushtata.jpg",
-        width: 1200,
-        height: 630,
+        url: "https://www.aunaturetroyanhotel.com/au-nature/kushtata-otpred.jpeg",
+        width: 1448,
+        height: 1086,
         alt: "Au Nature Guest House - къща за гости в Троянския Балкан",
       },
     ],
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     title: "Контакти | Au Nature Guest House",
     description:
       "Резервирайте почивка в Троянския Балкан. Телефон: +359 877 133 188.",
-    images: ["https://www.aunaturetroyanhotel.com/kushtata.jpg"],
+    images: ["https://www.aunaturetroyanhotel.com/au-nature/kushtata-otpred.jpeg"],
   },
 }
 

@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.aunaturetroyanhotel.com/salon.jpg",
-        width: 1200,
-        height: 630,
+        url: "https://www.aunaturetroyanhotel.com/au-nature/salon-trapezaria.jpeg",
+        width: 1448,
+        height: 1086,
         alt: "Събития в Au Nature Guest House, Троянски Балкан",
       },
     ],
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: "Събития | Au Nature Guest House",
     description:
       "Организирайте сватба, тиймбилдинг или семеен празник в Троянския Балкан.",
-    images: ["https://www.aunaturetroyanhotel.com/salon.jpg"],
+    images: ["https://www.aunaturetroyanhotel.com/au-nature/salon-trapezaria.jpeg"],
   },
 }
 

@@ -35,9 +35,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.aunaturetroyanhotel.com/kushtata.jpg",
-        width: 1200,
-        height: 630,
+        url: "https://www.aunaturetroyanhotel.com/au-nature/kushtata-otpred.jpeg",
+        width: 1448,
+        height: 1086,
         alt: "Къща за гости Троян — Au Nature Guest House",
       },
     ],
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     title: "Къща за гости Троян | Au Nature Guest House",
     description:
       "Къща за гости край Троян с басейн и двор, подходяща за семейства и групи до 22 души.",
-    images: ["https://www.aunaturetroyanhotel.com/kushtata.jpg"],
+    images: ["https://www.aunaturetroyanhotel.com/au-nature/kushtata-otpred.jpeg"],
   },
 }
 
