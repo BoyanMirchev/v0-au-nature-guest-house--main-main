@@ -6,15 +6,21 @@ import { X } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 
 const galleryImages = [
-  { src: "/aromatnaesen_1.jpg", alt: "Стая Ароматна есен" },
+  { src: "/au-nature/kushtata-otpred.jpeg", alt: "Къща за гости Au Nature, обградена от зеленина" },
+  { src: "/au-nature/dvor-hamak.jpeg", alt: "Зелен двор с хамак и люлка" },
+  { src: "/au-nature/veranda-ratan.jpeg", alt: "Каменна веранда с ратанови мебели" },
+  { src: "/au-nature/dzhakuzi-besedka.jpeg", alt: "Беседка с джакузи" },
+  { src: "/au-nature/dzhakuzi-den.jpeg", alt: "Джакузи в градината" },
+  { src: "/au-nature/dzhakuzi-nosht.jpeg", alt: "Джакузи вечер под цветни светлини" },
+  { src: "/au-nature/salon-trapezaria.jpeg", alt: "Обща зала с трапезария" },
+  { src: "/au-nature/salon-vecher.jpeg", alt: "Трапезария на свещи" },
+  { src: "/au-nature/salon-divan.jpeg", alt: "Зона за отдих в общата зала" },
+  { src: "/au-nature/salon-biliard.jpeg", alt: "Билярд и камина" },
+  { src: "/au-nature/masa-cvetya.jpeg", alt: "Маса с цветя в трапезарията" },
   { src: "/aromatnaesenstaq3.jpeg", alt: "Стая Ароматна есен" },
   { src: "/aromatnaesenstaq3_2.jpg", alt: "Стая Ароматна есен" },
   { src: "/morskitaini1_2.jpg", alt: "Стая Морски тайни" },
-  { src: "/morsktaini1_1.jpg", alt: "Стая Морски тайни" },
-  { src: "/cvetnaprolet.jpg", alt: "Стая Цветна пролет" },
   { src: "/cvetnaproletapartament1.jpg", alt: "Апартамент Цветна пролет" },
-  { src: "/planinskiromans_1.jpg", alt: "Стая Планински романс" },
-  { src: "/pustinnanosht.jpg", alt: "Стая Пустинна нощ" },
   { src: "/basein1.jpeg", alt: "Басейн в Au Nature Guest House" },
   { src: "/basein2.jpg", alt: "Басейн в двора" },
   { src: "/basein3.jpg", alt: "Зона около басейна" },
@@ -36,14 +42,8 @@ const galleryImages = [
   { src: "/chaduri.jpg", alt: "Чадъри и място за почивка" },
   { src: "/navun.jpg", alt: "Външна част на къщата" },
   { src: "/galeria1.jpeg", alt: "Галерия на Au Nature Guest House" },
-  {
-    src: "/zimnopredizvikatelstvostaq5.jpeg",
-    alt: "Стая Зимно предизвикателство",
-  },
   { src: "/troyanhotelparzalka.jpg", alt: "Детска пързалка в двора" },
   { src: "/troyanhotelmasa.jpg", alt: "Маса за хранене и отдих" },
-  { src: "/rechnibregovestaq7.jpg", alt: "Стая Речни брегове" },
-  { src: "/letniemociiapartament2.jpg", alt: "Апартамент Летни емоции" },
 ]
 
 export default function GalleryClientPage() {

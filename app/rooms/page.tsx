@@ -36,10 +36,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.aunaturetroyanhotel.com/cvetnaproletapartament1.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Апартамент Цветна пролет в Au Nature Guest House",
+        url: "https://www.aunaturetroyanhotel.com/au-nature/dvor-hamak.jpeg",
+        width: 1448,
+        height: 1086,
+        alt: "Къща за гости Au Nature със зелен двор и хамак",
       },
     ],
   },
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     description:
       "Разгледайте тематичните стаи и апартаменти в Au Nature Guest House.",
     images: [
-      "https://www.aunaturetroyanhotel.com/cvetnaproletapartament1.jpg",
+      "https://www.aunaturetroyanhotel.com/au-nature/dvor-hamak.jpeg",
     ],
   },
 }

@@ -1,20 +1,15 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
 import { useState } from "react"
 
 import { BookingModal } from "@/components/booking-modal"
+import {
+  RoomsPhotoGallery,
+  type GalleryPhoto,
+} from "@/components/rooms-photo-gallery"
 import { SiteHeader } from "@/components/site-header"
 import { trackEvent } from "@/lib/gtag"
-
-type Room = {
-  title: string
-  image: string
-  alt: string
-  subtitle: string
-  description: string
-}
 
 type PriceCard = {
   title: string
@@ -24,70 +19,61 @@ type PriceCard = {
   featured?: boolean
 }
 
-const rooms: Room[] = [
+const photos: GalleryPhoto[] = [
   {
-    title: "Цветна пролет",
-    image: "/cvetnaprolet.jpg",
-    alt: "Апартамент Цветна пролет в къща за гости Au Nature",
-    subtitle: "Удобство, поднесено в цветна красота.",
-    description:
-      "Апартамент в лилави тонове, с много цветя и цветни хербарии. Разполага с функционален разтегателен диван, холна маса, телевизор, хладилник, отделна спалня и голяма тераса.",
+    src: "/au-nature/salon-trapezaria.jpeg",
+    alt: "Просторна обща зала с трапезария, камина и билярд",
+    className: "col-span-2 row-span-2",
   },
   {
-    title: "Летни емоции",
-    image: "/letniemociiapartament2.jpg",
-    alt: "Апартамент Летни емоции в къща за гости Au Nature",
-    subtitle: "Енергията на слънцето и лятото.",
-    description:
-      "Апартамент в топли жълти тонове, създаващ усещане за уют и светлина. Разполага с функционален разтегателен диван, холна маса, телевизор, хладилник, отделна спалня и голяма тераса.",
+    src: "/au-nature/masa-cvetya.jpeg",
+    alt: "Маса с цветя и свещ в трапезарията",
+    className: "row-span-2",
   },
   {
-    title: "Ароматна есен",
-    image: "/aromatnaesen_1.jpg",
-    alt: "Стая Ароматна есен в къща за гости Au Nature",
-    subtitle: "Есенният сезон в най-красиво измерение.",
-    description:
-      "Стая с есенна атмосфера, вдъхновена от цветовете на Стара планина. В декорацията са използвани есенни листа, клонки и природни елементи, създадени ръчно.",
+    src: "/au-nature/dzhakuzi-nosht.jpeg",
+    alt: "Джакузи под дървена беседка с цветни светлини вечер",
+    className: "row-span-2",
   },
   {
-    title: "Морски тайни",
-    image: "/morsktaini1_1.jpg",
-    alt: "Стая Морски тайни в къща за гости Au Nature",
-    subtitle: "Невероятна хармония в синьо-бялата гама.",
-    description:
-      "Стая, вдъхновена от морето, корабните въжета, мидите, пясъка и морските тоналности. Интериорът създава усещане за спокойствие, лекота и свежест.",
+    src: "/au-nature/salon-biliard.jpeg",
+    alt: "Билярд, камина и зона за отдих в общата зала",
+    className: "col-span-2",
   },
   {
-    title: "Зимно предизвикателство",
-    image: "/zimnopredizvikatelstvostaq5.jpeg",
-    alt: "Стая Зимно предизвикателство в къща за гости Au Nature",
-    subtitle: "Декорите в стаята Ви въвеждат в красива зимна приказка.",
-    description:
-      "Стая в бели тонове, вдъхновена от зимата, снежинките и заскрежените дървета. Подходяща е за гости, които харесват спокойна и приказна атмосфера.",
+    src: "/au-nature/salon-vecher.jpeg",
+    alt: "Трапезария на свещи с бели хортензии",
+    className: "col-span-2",
   },
   {
-    title: "Планински романс",
-    image: "/planinskiromans_1.jpg",
-    alt: "Стая Планински романс в къща за гости Au Nature",
-    subtitle: "Досег до непокътнатата природа.",
-    description:
-      "Стая, вдъхновена от планината и природата. В декорацията присъстват дървесни елементи, клонки и кафяви тонове, които създават усещане за топлина и близост до Балкана.",
+    src: "/au-nature/dvor-hamak.jpeg",
+    alt: "Зелен двор с хамак, люлка и веранда пред къщата",
+    className: "col-span-2 row-span-2",
   },
   {
-    title: "Речни брегове",
-    image: "/rechnibregovestaq7.jpg",
-    alt: "Стая Речни брегове в къща за гости Au Nature",
-    subtitle: "Приключения край реката.",
-    description:
-      "Стая в сивата гама, декорирана с речни камъни и природни елементи. Интериорът е вдъхновен от реките, бреговете и усещането за движение и спокойствие.",
+    src: "/au-nature/dzhakuzi-den.jpeg",
+    alt: "Джакузи в градината през деня",
+    className: "row-span-2",
   },
   {
-    title: "Пустинна нощ",
-    image: "/pustinnanosht.jpg",
-    alt: "Стая Пустинна нощ в къща за гости Au Nature",
-    subtitle: "Пригответе се за загадъчен и красив свят.",
-    description:
-      "Стая с бежови нюанси, кактуси, пясък и сухи клони. Интериорът Ви пренася в различна атмосфера, вдъхновена от природното богатство на пустинните пейзажи.",
+    src: "/au-nature/veranda-ratan.jpeg",
+    alt: "Каменна веранда с ратанови мебели и чадъри",
+    className: "",
+  },
+  {
+    src: "/au-nature/dzhakuzi-besedka.jpeg",
+    alt: "Беседка с джакузи и ловци на сънища",
+    className: "",
+  },
+  {
+    src: "/au-nature/salon-divan.jpeg",
+    alt: "Мек диван и дълга маса в общата зала",
+    className: "col-span-2",
+  },
+  {
+    src: "/au-nature/kushtata-otpred.jpeg",
+    alt: "Къща за гости Au Nature, обградена от зеленина",
+    className: "col-span-2",
   },
 ]
 
@@ -128,71 +114,6 @@ const singlePrices: PriceCard[] = [
     featured: true,
   },
 ]
-
-function RoomCard({
-  room,
-  onBookingClick,
-  index = 0,
-}: {
-  room: Room
-  onBookingClick: () => void
-  index?: number
-}) {
-  return (
-    <article
-      className="reveal group overflow-hidden rounded-[2rem] bg-white shadow-sm"
-      style={{ transitionDelay: `${(index % 3) * 0.12}s` }}
-    >
-      <div className="relative h-[300px] overflow-hidden">
-        <Image
-          src={room.image}
-          alt={room.alt}
-          fill
-          className="object-cover transition duration-700 group-hover:scale-105"
-        />
-      </div>
-
-      <div className="p-8">
-        <h3 className="mb-3 font-serif text-2xl font-light text-[#3A2A25]">
-          {room.title}
-        </h3>
-
-        <p className="mb-4 text-sm font-medium uppercase tracking-[0.15em] text-[#8A3E36]">
-          {room.subtitle}
-        </p>
-
-        <p className="mb-6 text-sm leading-7 text-neutral-600">
-          {room.description}
-        </p>
-
-        <div className="flex flex-wrap items-center gap-6">
-          <Link
-            href="/gallery"
-            className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8A3E36] transition hover:text-[#6C141C]"
-          >
-            Разгледайте →
-          </Link>
-
-          <button
-            type="button"
-             onClick={() => {
-            trackEvent("booking_click", {
-            room_name: room.title,
-            button_location: "rooms_page",
-            page_path: window.location.pathname,
-    })
-
-    onBookingClick()
-  }}
-  className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8A3E36] transition hover:text-[#6C141C]"
->
-  Резервирайте →
-</button>
-        </div>
-      </div>
-    </article>
-  )
-}
 
 function PriceCard({ item, index = 0 }: { item: PriceCard; index?: number }) {
   const backgroundClass = item.featured ? "bg-[#8A3E36]" : "bg-[#3A2A25]"
@@ -239,8 +160,8 @@ export default function RoomsClientPage() {
 
       <section className="relative min-h-screen overflow-hidden">
         <Image
-          src="/chaduri.jpg"
-          alt="Настаняване в къща за гости Au Nature"
+          src="/au-nature/dvor-hamak.jpeg"
+          alt="Къща за гости Au Nature със зелен двор и хамак"
           fill
           priority
           className="object-cover"
@@ -265,39 +186,57 @@ export default function RoomsClientPage() {
         </div>
       </section>
 
-      <section className="px-6 py-28">
-        <div className="reveal mx-auto max-w-3xl text-center">
-          <p className="mb-5 text-xs uppercase tracking-[0.35em] text-[#8A3E36]">
-            Настаняване
-          </p>
-
-          <p className="text-lg leading-9 text-neutral-700">
-            Стаите са стилно и комфортно обзаведени и декорирани. Всяка е с
-            различен интериор, вдъхновен от сезоните, морето, реките, планините,
-            цветята, слънцето, скалите, бреговете и природата. Атмосферата е
-            създадена така, че да Ви потопи в свежа и спокойна обстановка.
-          </p>
-        </div>
-      </section>
-
-      <section className="bg-white px-6 pb-28">
+      <section className="bg-white px-4 py-24 sm:px-6 sm:py-28">
         <div className="mx-auto max-w-7xl">
-          <div className="reveal mb-16 text-center">
-            <h2 className="font-serif text-4xl font-light text-[#3A2A25] sm:text-5xl">
+          <div className="reveal mb-14 text-center">
+            <p className="mb-5 text-xs uppercase tracking-[0.35em] text-[#8A3E36]">
+              Au Nature
+            </p>
+
+            <h2 className="text-balance font-serif text-4xl font-light text-[#3A2A25] sm:text-5xl">
               Апартаменти и стаи
             </h2>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {rooms.map((room, index) => (
-              <RoomCard
-                key={room.title}
-                room={room}
-                index={index}
-                onBookingClick={openBookingModal}
-              />
-            ))}
+          <RoomsPhotoGallery photos={photos} />
+        </div>
+      </section>
+
+      <section className="px-6 py-24 sm:py-28">
+        <div className="reveal mx-auto flex max-w-3xl flex-col items-center gap-8 text-center">
+          <h2 className="text-balance font-serif text-3xl font-light text-[#3A2A25] sm:text-4xl">
+            Уют и спокойствие сред природата
+          </h2>
+
+          <div className="flex flex-col gap-6 text-lg leading-9 text-neutral-700">
+            <p className="text-pretty">
+              Къщата разполага с два апартамента и шест стаи, стилно и комфортно
+              обзаведени. Всяка от тях е с различен интериор, вдъхновен от
+              сезоните, морето, реките, планините и цветята, за да Ви потопи в
+              свежа и спокойна атмосфера.
+            </p>
+
+            <p className="text-pretty">
+              Отвъд стаите Ви очакват просторна обща зала с трапезария, камина
+              и билярд, джакузи под дървена беседка, слънчева веранда и голям
+              зелен двор – място за спокойни сутрини и топли вечери с приятели и
+              семейство.
+            </p>
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              trackEvent("booking_click", {
+                button_location: "rooms_page",
+                page_path: window.location.pathname,
+              })
+              openBookingModal()
+            }}
+            className="inline-flex rounded-full bg-[#8A3E36] px-8 py-4 text-xs font-semibold uppercase tracking-[0.25em] text-white transition hover:bg-[#6C141C]"
+          >
+            Резервирайте
+          </button>
         </div>
       </section>
 
