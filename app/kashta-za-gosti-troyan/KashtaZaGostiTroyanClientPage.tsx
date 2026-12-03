@@ -23,7 +23,7 @@ const reasons = [
 const blocks = [
   {
     title: "Защо да изберете нас",
-    image: "/troyanhotel2.jpg",
+    image: "/au-nature/dvor-hamak.jpeg",
     alt: "Къща за гости Au Nature край Троян",
     paragraphs: [
       "Къща за гости Au Nature се намира в село Голяма Желязна, само на около 25–30 км от град Троян, в сърцето на Троянския Балкан. Мястото е създадено за онези, които искат да избягат от градската суета и да се потопят в спокойствието на планината, без да правят компромис с комфорта.",
@@ -32,8 +32,8 @@ const blocks = [
   },
   {
     title: "Дом сред Троянския Балкан",
-    image: "/troyanhotelparzalka.jpg",
-    alt: "Дворът и природата около къщата за гости",
+    image: "/au-nature/veranda-ratan.jpeg",
+    alt: "Каменна веранда с ратанови мебели",
     reverse: true,
     paragraphs: [
       "Локацията е леснодостъпна — селото е на около 10 км от главния път и на приблизително 110 км от София. По пътя към Голяма Желязна се разкрива красива гледка към язовир Сопот, разположен в полите на планината само на около 1,5 км от къщата.",
@@ -79,12 +79,12 @@ const distances = [
 ]
 
 const gallery = [
-  { image: "/basein2.jpg", alt: "Басейнът на къща за гости Au Nature" },
-  { image: "/troyanhoteldvor.jpeg", alt: "Дворът на къщата за гости" },
-  { image: "/salon.jpg", alt: "Общата зона за отдих в къщата" },
+  { image: "/au-nature/dzhakuzi-den.jpeg", alt: "Джакузи в градината на къщата за гости" },
+  { image: "/au-nature/dzhakuzi-besedka.jpeg", alt: "Беседка с джакузи в двора" },
+  { image: "/au-nature/salon-divan.jpeg", alt: "Общата зона за отдих в къщата" },
   { image: "/gledka.jpg", alt: "Панорамна гледка към Троянския Балкан" },
-  { image: "/troyanhotelmasa.jpg", alt: "Трапезария и барбекю зона" },
-  { image: "/billardsalon.jpg", alt: "Билярд залата в къщата за гости" },
+  { image: "/au-nature/salon-trapezaria.jpeg", alt: "Трапезарията в общата зала" },
+  { image: "/au-nature/salon-biliard.jpeg", alt: "Билярд и камина в общата зала" },
 ]
 
 const faqs = [
@@ -129,7 +129,7 @@ export default function KashtaZaGostiTroyanClientPage() {
 
       <section className="relative min-h-screen overflow-hidden">
         <Image
-          src="/kushtata.jpg"
+          src="/au-nature/kushtata-otpred.jpeg"
           alt="Къща за гости край Троян в Троянския Балкан"
           fill
           priority

@@ -98,7 +98,7 @@ export function Navigation({ isScrolled }: NavigationProps) {
               isMenuClosing ? "menu-slide-out-left" : "menu-slide-in-left"
               }`}
               style={{
-               backgroundImage: `url('/chillarka2.jpg')`,
+               backgroundImage: `url('/au-nature/veranda-ratan.jpeg')`,
                 }}
              ></div>
 

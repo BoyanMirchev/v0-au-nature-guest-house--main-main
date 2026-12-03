@@ -17,33 +17,6 @@ const galleryImages = [
   { src: "/au-nature/salon-divan.jpeg", alt: "Зона за отдих в общата зала" },
   { src: "/au-nature/salon-biliard.jpeg", alt: "Билярд и камина" },
   { src: "/au-nature/masa-cvetya.jpeg", alt: "Маса с цветя в трапезарията" },
-  { src: "/aromatnaesenstaq3.jpeg", alt: "Стая Ароматна есен" },
-  { src: "/aromatnaesenstaq3_2.jpg", alt: "Стая Ароматна есен" },
-  { src: "/morskitaini1_2.jpg", alt: "Стая Морски тайни" },
-  { src: "/cvetnaproletapartament1.jpg", alt: "Апартамент Цветна пролет" },
-  { src: "/basein1.jpeg", alt: "Басейн в Au Nature Guest House" },
-  { src: "/basein2.jpg", alt: "Басейн в двора" },
-  { src: "/basein3.jpg", alt: "Зона около басейна" },
-  { src: "/basein4.jpg", alt: "Басейн и двор" },
-  { src: "/basein5.jpeg", alt: "Басейн в къща за гости Au Nature" },
-  { src: "/basein6.jpeg", alt: "Басейн и място за отдих" },
-  { src: "/basein7.jpeg", alt: "Лятна зона с басейн" },
-  { src: "/basein8.jpeg", alt: "Басейн в Троянския Балкан" },
-  { src: "/salon.jpg", alt: "Салон за събирания" },
-  { src: "/galeriarestorant.jpg", alt: "Салон за хранене" },
-  { src: "/billardsalon.jpg", alt: "Билярд салон" },
-  { src: "/galeriabiliard.jpg", alt: "Билярд зона" },
-  { src: "/koridor.jpg", alt: "Коридор в къщата" },
-  { src: "/galeriastulbi.jpg", alt: "Стълбище в къщата" },
-  { src: "/dvor.jpg", alt: "Двор на къща за гости Au Nature" },
-  { src: "/kushtata.jpg", alt: "Къща за гости Au Nature" },
-  { src: "/terasa.jpg", alt: "Тераса с гледка" },
-  { src: "/chillarka2.jpg", alt: "Зона за отдих" },
-  { src: "/chaduri.jpg", alt: "Чадъри и място за почивка" },
-  { src: "/navun.jpg", alt: "Външна част на къщата" },
-  { src: "/galeria1.jpeg", alt: "Галерия на Au Nature Guest House" },
-  { src: "/troyanhotelparzalka.jpg", alt: "Детска пързалка в двора" },
-  { src: "/troyanhotelmasa.jpg", alt: "Маса за хранене и отдих" },
 ]
 
 export default function GalleryClientPage() {
@@ -101,8 +74,8 @@ export default function GalleryClientPage() {
 
       <section className="relative min-h-screen overflow-hidden">
         <Image
-          src="/dvor.jpg"
-          alt="Галерия на къща за гости Au Nature"
+          src="/au-nature/dvor-hamak.jpeg"
+          alt="Зелен двор с хамак пред къща за гости Au Nature"
           fill
           priority
           className="object-cover"

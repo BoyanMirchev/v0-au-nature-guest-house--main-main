@@ -6,14 +6,14 @@ import { SiteHeader } from "@/components/site-header"
 const sections = [
   {
     title: "Тиймбилдинг",
-    image: "/troyanhotelveranda.jpg",
-    alt: "Просторна веранда за тиймбилдинг в къща за гости Au Nature",
+    image: "/au-nature/salon-trapezaria.jpeg",
+    alt: "Просторна трапезария за тиймбилдинг в къща за гости Au Nature",
     text: "Имате възможност да организирате Вашия тиймбилдинг в къщата за гости, тъй като тя е просторна и удобна за големи групи. Салонът за хранене е 100 кв.м. и разполага с 30 места, което го прави подходящ за фирмени събирания, работни срещи и неформални празненства.",
   },
   {
     title: "Сватба",
-    image: "/troyanhotel1.jpeg",
-    alt: "Сватбено събитие в къща за гости Au Nature",
+    image: "/au-nature/dvor-hamak.jpeg",
+    alt: "Зелен двор за празненства в къща за гости Au Nature",
     text: "Сватбата е едно от най-вълнуващите събития в живота на човек. За да остане този ден незабравим, можем да предложим съдействие при организирането на красиво парти и специална церемония. Църковен брак може да сключите в църквата в селото — „Св. Всях Светих“.",
     reverse: true,
   },
@@ -26,8 +26,8 @@ export default function EventsClientPage() {
 
       <section className="relative min-h-screen overflow-hidden">
         <Image
-          src="/dvor.jpg"
-          alt="Двор на къща за гости Au Nature"
+          src="/au-nature/salon-vecher.jpeg"
+          alt="Трапезарията на свещи, подредена за събитие"
           fill
           priority
           className="object-cover"

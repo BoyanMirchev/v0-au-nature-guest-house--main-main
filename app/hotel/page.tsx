@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.aunaturetroyanhotel.com/troyanhotel2.jpg",
-        width: 1200,
-        height: 630,
+        url: "https://www.aunaturetroyanhotel.com/au-nature/dvor-hamak.jpeg",
+        width: 1448,
+        height: 1086,
         alt: "Au Nature Guest House в Троянския Балкан",
       },
     ],
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title: "За къщата | Au Nature Guest House",
     description:
       "Къща за гости в село Голяма Желязна, близо до Троян, подходяща за почивка и групово настаняване.",
-    images: ["https://www.aunaturetroyanhotel.com/troyanhotel2.jpg"],
+    images: ["https://www.aunaturetroyanhotel.com/au-nature/dvor-hamak.jpeg"],
   },
 }
 

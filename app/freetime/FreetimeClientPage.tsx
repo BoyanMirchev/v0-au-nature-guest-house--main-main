@@ -53,18 +53,18 @@ const attractions = [
 const gallery = [
   {
     title: "ПРИРОДА",
-    image: "/troyanhoteldvor.jpeg",
-    alt: "Природа около къща за гости Au Nature",
+    image: "/au-nature/dvor-hamak.jpeg",
+    alt: "Зелен двор с хамак в къща за гости Au Nature",
   },
   {
     title: "ОТДИХ",
-    image: "/troyanhotelmasa.jpg",
-    alt: "Място за отдих в къща за гости Au Nature",
+    image: "/au-nature/dzhakuzi-den.jpeg",
+    alt: "Джакузи за отдих в къща за гости Au Nature",
   },
   {
     title: "СВЕЖЕСТ",
-    image: "/troyanhotelchillarka.jpeg",
-    alt: "Свежест и спокойствие в Троянския Балкан",
+    image: "/au-nature/veranda-ratan.jpeg",
+    alt: "Сенчеста веранда с ратанови мебели",
   },
 ]
 
