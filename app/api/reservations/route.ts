@@ -1,4 +1,5 @@
 import { neon } from "@neondatabase/serverless"
+import { sendReservationNotification } from "@/lib/reservation-email"
 
 const databaseUrl =
   process.env.DATABASE_URL ||
@@ -75,6 +76,21 @@ export async function POST(request: Request) {
       VALUES (${name}, ${email}, ${phone}, ${checkIn}, ${checkOut}, ${guests}, ${message})
       RETURNING id
     `
+
+    try {
+      await sendReservationNotification({
+        id: created[0]?.id,
+        name,
+        email,
+        phone,
+        checkIn,
+        checkOut,
+        guests,
+        message,
+      })
+    } catch (emailError) {
+      console.error("Reservation saved but notification email failed:", emailError)
+    }
 
     return Response.json({ success: true, id: created[0]?.id }, { status: 201 })
   } catch (error) {
