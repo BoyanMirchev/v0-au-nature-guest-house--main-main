@@ -7,7 +7,9 @@ import { SiteHeader } from "@/components/site-header"
 
 const galleryImages = [
   { src: "/au-nature/kushtata-otpred.jpeg", alt: "Къща за гости Au Nature, обградена от зеленина" },
+  { src: "/au-nature/kushtata-gradina.jpeg", alt: "Къщата с дървени балкони и цъфнала градина" },
   { src: "/au-nature/dvor-hamak.jpeg", alt: "Зелен двор с хамак и люлка" },
+  { src: "/au-nature/detska-ploshtadka.jpeg", alt: "Детска площадка с пързалка и люлки в двора" },
   { src: "/au-nature/veranda-ratan.jpeg", alt: "Каменна веранда с ратанови мебели" },
   { src: "/au-nature/dzhakuzi-besedka.jpeg", alt: "Беседка с джакузи" },
   { src: "/au-nature/dzhakuzi-den.jpeg", alt: "Джакузи в градината" },
@@ -17,6 +19,7 @@ const galleryImages = [
   { src: "/au-nature/salon-divan.jpeg", alt: "Зона за отдих в общата зала" },
   { src: "/au-nature/salon-biliard.jpeg", alt: "Билярд и камина" },
   { src: "/au-nature/masa-cvetya.jpeg", alt: "Маса с цветя в трапезарията" },
+  { src: "/au-nature/kuhnya.jpeg", alt: "Напълно оборудвана кухня с печка, пералня и миялна машина" },
 ]
 
 export default function GalleryClientPage() {
