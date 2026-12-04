@@ -26,7 +26,7 @@ const rooms = [
   {
     title: "Уютни стаи",
     text: "Комфортно настаняване с всичко необходимо за спокойна почивка.",
-    image: "/au-nature/masa-cvetya.jpeg",
+    image: "/au-nature/stai/zimno-predizvikatelstvo.jpg",
   },
   {
     title: "Салон за хранене",
