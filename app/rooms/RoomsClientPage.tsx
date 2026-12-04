@@ -348,7 +348,7 @@ export default function RoomsClientPage() {
               Апартаменти и стаи
             </h2>
 
-            <p className="mx-auto max-w-3xl text-pretty text-base leading-8 text-neutral-600">
+            <p className="mx-auto max-w-3xl text-pretty text-lg leading-8 text-neutral-700 md:text-xl md:leading-9">
               Всяка стая и апартамент в Au Nature има собствен характер – интериор,
               вдъхновен от сезоните, морето, реките, планините и цветята, с ръчно
               изработени декорации от природни материали. Апартаментите разполагат
