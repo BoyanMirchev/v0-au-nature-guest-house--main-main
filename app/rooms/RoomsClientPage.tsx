@@ -2,7 +2,8 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { useState } from "react"
+import { useCallback, useEffect, useState } from "react"
+import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react"
 
 import { BookingModal } from "@/components/booking-modal"
 import { SiteHeader } from "@/components/site-header"
@@ -20,8 +21,6 @@ type Room = {
   title: string
   image: string
   alt: string
-  subtitle: string
-  description: string
 }
 
 const rooms: Room[] = [
@@ -29,75 +28,145 @@ const rooms: Room[] = [
     title: "Цветна пролет",
     image: "/au-nature/stai/cvetna-prolet.jpg",
     alt: "Апартамент Цветна пролет в къща за гости Au Nature",
-    subtitle: "Удобство, поднесено в цветна красота.",
-    description:
-      "Апартамент в лилави тонове, с много цветя и цветни хербарии. Разполага с функционален разтегателен диван, холна маса, телевизор, хладилник, отделна спалня и голяма тераса.",
   },
   {
     title: "Летни емоции",
     image: "/au-nature/stai/letni-emocii.jpg",
     alt: "Апартамент Летни емоции в къща за гости Au Nature",
-    subtitle: "Енергията на слънцето и лятото.",
-    description:
-      "Апартамент в топли жълти тонове, създаващ усещане за уют и светлина. Разполага с функционален разтегателен диван, холна маса, телевизор, хладилник, отделна спалня и голяма тераса.",
   },
   {
     title: "Ароматна есен",
     image: "/au-nature/stai/aromatna-esen.jpg",
     alt: "Стая Ароматна есен в къща за гости Au Nature",
-    subtitle: "Есенният сезон в най-красиво измерение.",
-    description:
-      "Стая с есенна атмосфера, вдъхновена от цветовете на Стара планина. В декорацията са използвани есенни листа, клонки и природни елементи, създадени ръчно.",
   },
   {
     title: "Морски тайни",
     image: "/au-nature/stai/morski-taini.jpg",
     alt: "Стая Морски тайни в къща за гости Au Nature",
-    subtitle: "Невероятна хармония в синьо-бялата гама.",
-    description:
-      "Стая, вдъхновена от морето, корабните въжета, мидите, пясъка и морските тоналности. Интериорът създава усещане за спокойствие, лекота и свежест.",
   },
   {
     title: "Зимно предизвикателство",
     image: "/au-nature/stai/zimno-predizvikatelstvo.jpg",
     alt: "Стая Зимно предизвикателство в къща за гости Au Nature",
-    subtitle: "Декорите в стаята Ви въвеждат в красива зимна приказка.",
-    description:
-      "Стая в бели тонове, вдъхновена от зимата, снежинките и заскрежените дървета. Подходяща е за гости, които харесват спокойна и приказна атмосфера.",
   },
   {
     title: "Планински романс",
     image: "/planinskiromans_1.jpg",
     alt: "Стая Планински романс в къща за гости Au Nature",
-    subtitle: "Досег до непокътнатата природа.",
-    description:
-      "Стая, вдъхновена от планината и природата. В декорацията присъстват дървесни елементи, клонки и кафяви тонове, които създават усещане за топлина и близост до Балкана.",
   },
   {
     title: "Речни брегове",
     image: "/au-nature/stai/rechni-bregove.jpg",
     alt: "Стая Речни брегове в къща за гости Au Nature",
-    subtitle: "Приключения край реката.",
-    description:
-      "Стая в сивата гама, декорирана с речни камъни и природни елементи. Интериорът е вдъхновен от реките, бреговете и усещането за движение и спокойствие.",
   },
   {
     title: "Пустинна нощ",
     image: "/au-nature/stai/pustinna-nosht.jpg",
     alt: "Стая Пустинна нощ в къща за гости Au Nature",
-    subtitle: "Пригответе се за загадъчен и красив свят.",
-    description:
-      "Стая с бежови нюанси, кактуси, пясък и сухи клони. Интериорът Ви пренася в различна атмосфера, вдъхновена от природното богатство на пустинните пейзажи.",
   },
 ]
+
+function RoomLightbox({
+  index,
+  onClose,
+  onNavigate,
+}: {
+  index: number
+  onClose: () => void
+  onNavigate: (nextIndex: number) => void
+}) {
+  const room = rooms[index]
+  const showPrevious = () => onNavigate((index - 1 + rooms.length) % rooms.length)
+  const showNext = () => onNavigate((index + 1) % rooms.length)
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose()
+      if (event.key === "ArrowLeft") onNavigate((index - 1 + rooms.length) % rooms.length)
+      if (event.key === "ArrowRight") onNavigate((index + 1) % rooms.length)
+    }
+
+    window.addEventListener("keydown", handleKeyDown)
+    document.body.style.overflow = "hidden"
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown)
+      document.body.style.overflow = "unset"
+    }
+  }, [index, onClose, onNavigate])
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Снимка: ${room.title}`}
+      className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-4 bg-black/95 p-4"
+      onClick={onClose}
+    >
+      <button
+        type="button"
+        onClick={onClose}
+        className="absolute right-6 top-6 z-10 text-white transition-colors hover:text-white/70"
+        aria-label="Затвори снимката"
+      >
+        <X className="h-9 w-9" />
+      </button>
+
+      <button
+        type="button"
+        onClick={(event) => {
+          event.stopPropagation()
+          showPrevious()
+        }}
+        className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20 sm:left-6"
+        aria-label="Предишна стая"
+      >
+        <ChevronLeft className="h-6 w-6" />
+      </button>
+
+      <div className="relative h-[80vh] w-full max-w-6xl">
+        <Image
+          src={room.image}
+          alt={room.alt}
+          fill
+          unoptimized
+          sizes="100vw"
+          className="object-contain"
+          onClick={(event) => event.stopPropagation()}
+        />
+      </div>
+
+      <p className="font-serif text-xl font-light tracking-wide text-white">
+        {room.title}
+        <span className="ml-3 text-sm text-white/60">
+          {index + 1} / {rooms.length}
+        </span>
+      </p>
+
+      <button
+        type="button"
+        onClick={(event) => {
+          event.stopPropagation()
+          showNext()
+        }}
+        className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20 sm:right-6"
+        aria-label="Следваща стая"
+      >
+        <ChevronRight className="h-6 w-6" />
+      </button>
+    </div>
+  )
+}
 
 function RoomCard({
   room,
   onBookingClick,
+  onImageClick,
   index = 0,
 }: {
   room: Room
   onBookingClick: () => void
+  onImageClick: () => void
   index?: number
 }) {
   return (
@@ -105,7 +174,12 @@ function RoomCard({
       className="reveal group overflow-hidden rounded-[2rem] bg-white shadow-sm"
       style={{ transitionDelay: `${(index % 3) * 0.12}s` }}
     >
-      <div className="relative h-[300px] overflow-hidden">
+      <button
+        type="button"
+        onClick={onImageClick}
+        className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden"
+        aria-label={`Уголеми снимката на ${room.title}`}
+      >
         <Image
           src={room.image}
           alt={room.alt}
@@ -114,20 +188,15 @@ function RoomCard({
           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
           className="object-cover transition duration-700 group-hover:scale-105"
         />
-      </div>
+        <span className="absolute bottom-4 right-4 rounded-full bg-[#3A2A25]/70 p-2 text-white">
+          <Maximize2 className="h-4 w-4" aria-hidden="true" />
+        </span>
+      </button>
 
-      <div className="p-8">
-        <h3 className="mb-3 font-serif text-2xl font-light text-[#3A2A25]">
+      <div className="flex flex-col gap-5 p-8">
+        <h3 className="font-serif text-2xl font-light text-[#3A2A25]">
           {room.title}
         </h3>
-
-        <p className="mb-4 text-sm font-medium uppercase tracking-[0.15em] text-[#8A3E36]">
-          {room.subtitle}
-        </p>
-
-        <p className="mb-6 text-sm leading-7 text-neutral-600">
-          {room.description}
-        </p>
 
         <div className="flex flex-wrap items-center gap-6">
           <Link
@@ -225,6 +294,8 @@ function PriceCard({ item, index = 0 }: { item: PriceCard; index?: number }) {
 
 export default function RoomsClientPage() {
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false)
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const closeLightbox = useCallback(() => setLightboxIndex(null), [])
 
   const openBookingModal = () => {
     setIsBookingModalOpen(true)
@@ -273,9 +344,18 @@ export default function RoomsClientPage() {
               Au Nature
             </p>
 
-            <h2 className="text-balance font-serif text-4xl font-light text-[#3A2A25] sm:text-5xl">
+            <h2 className="mb-6 text-balance font-serif text-4xl font-light text-[#3A2A25] sm:text-5xl">
               Апартаменти и стаи
             </h2>
+
+            <p className="mx-auto max-w-3xl text-pretty text-base leading-8 text-neutral-600">
+              Всяка стая и апартамент в Au Nature има собствен характер – интериор,
+              вдъхновен от сезоните, морето, реките, планините и цветята, с ръчно
+              изработени декорации от природни материали. Апартаментите разполагат
+              с отделна спалня, разтегателен диван, телевизор, хладилник и голяма
+              тераса, а стаите предлагат уютна атмосфера за спокойна почивка сред
+              природата. Натиснете снимка, за да я разгледате в по-голям размер.
+            </p>
           </div>
 
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -285,6 +365,7 @@ export default function RoomsClientPage() {
                 room={room}
                 index={index}
                 onBookingClick={openBookingModal}
+                onImageClick={() => setLightboxIndex(index)}
               />
             ))}
           </div>
@@ -415,6 +496,14 @@ export default function RoomsClientPage() {
           </a>
         </div>
       </section>
+
+      {lightboxIndex !== null && (
+        <RoomLightbox
+          index={lightboxIndex}
+          onClose={closeLightbox}
+          onNavigate={setLightboxIndex}
+        />
+      )}
 
       <BookingModal isOpen={isBookingModalOpen} onClose={closeBookingModal} />
     </main>
