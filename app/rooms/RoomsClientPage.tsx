@@ -27,7 +27,7 @@ type Room = {
 const rooms: Room[] = [
   {
     title: "Цветна пролет",
-    image: "/cvetnaprolet.jpg",
+    image: "/au-nature/stai/cvetna-prolet.jpg",
     alt: "Апартамент Цветна пролет в къща за гости Au Nature",
     subtitle: "Удобство, поднесено в цветна красота.",
     description:
@@ -35,7 +35,7 @@ const rooms: Room[] = [
   },
   {
     title: "Летни емоции",
-    image: "/letniemociiapartament2.jpg",
+    image: "/au-nature/stai/letni-emocii.jpg",
     alt: "Апартамент Летни емоции в къща за гости Au Nature",
     subtitle: "Енергията на слънцето и лятото.",
     description:
@@ -43,7 +43,7 @@ const rooms: Room[] = [
   },
   {
     title: "Ароматна есен",
-    image: "/aromatnaesen_1.jpg",
+    image: "/au-nature/stai/aromatna-esen.jpg",
     alt: "Стая Ароматна есен в къща за гости Au Nature",
     subtitle: "Есенният сезон в най-красиво измерение.",
     description:
@@ -51,7 +51,7 @@ const rooms: Room[] = [
   },
   {
     title: "Морски тайни",
-    image: "/morsktaini1_1.jpg",
+    image: "/au-nature/stai/morski-taini.jpg",
     alt: "Стая Морски тайни в къща за гости Au Nature",
     subtitle: "Невероятна хармония в синьо-бялата гама.",
     description:
@@ -59,7 +59,7 @@ const rooms: Room[] = [
   },
   {
     title: "Зимно предизвикателство",
-    image: "/zimnopredizvikatelstvostaq5.jpeg",
+    image: "/au-nature/stai/zimno-predizvikatelstvo.jpg",
     alt: "Стая Зимно предизвикателство в къща за гости Au Nature",
     subtitle: "Декорите в стаята Ви въвеждат в красива зимна приказка.",
     description:
@@ -75,7 +75,7 @@ const rooms: Room[] = [
   },
   {
     title: "Речни брегове",
-    image: "/rechnibregovestaq7.jpg",
+    image: "/au-nature/stai/rechni-bregove.jpg",
     alt: "Стая Речни брегове в къща за гости Au Nature",
     subtitle: "Приключения край реката.",
     description:
@@ -83,7 +83,7 @@ const rooms: Room[] = [
   },
   {
     title: "Пустинна нощ",
-    image: "/pustinnanosht.jpg",
+    image: "/au-nature/stai/pustinna-nosht.jpg",
     alt: "Стая Пустинна нощ в къща за гости Au Nature",
     subtitle: "Пригответе се за загадъчен и красив свят.",
     description:
