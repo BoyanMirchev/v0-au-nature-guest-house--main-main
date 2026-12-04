@@ -12,6 +12,32 @@ if (!databaseUrl) {
 
 const sql = neon(databaseUrl)
 
+// Production and development use separate Neon databases, so the table is
+// created on first use instead of relying on a manually run migration.
+let reservationsTableReady: Promise<unknown> | null = null
+
+function ensureReservationsTable() {
+  reservationsTableReady ??= sql`
+    CREATE TABLE IF NOT EXISTS reservations (
+      id SERIAL PRIMARY KEY,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT NOT NULL,
+      check_in DATE NOT NULL,
+      check_out DATE NOT NULL,
+      guests TEXT NOT NULL,
+      message TEXT,
+      status TEXT NOT NULL DEFAULT 'new',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )
+  `.catch((error) => {
+    reservationsTableReady = null
+    throw error
+  })
+
+  return reservationsTableReady
+}
+
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "aunature2024"
 const VALID_STATUSES = ["new", "confirmed", "cancelled"] as const
 
@@ -71,6 +97,8 @@ export async function POST(request: Request) {
       return Response.json({ error: "Missing required fields" }, { status: 400 })
     }
 
+    await ensureReservationsTable()
+
     const created = await sql`
       INSERT INTO reservations (name, email, phone, check_in, check_out, guests, message)
       VALUES (${name}, ${email}, ${phone}, ${checkIn}, ${checkOut}, ${guests}, ${message})
@@ -107,6 +135,8 @@ export async function GET(request: Request) {
   }
 
   try {
+    await ensureReservationsTable()
+
     const reservations = await sql`
       SELECT id, name, email, phone, check_in, check_out, guests, message, status, created_at
       FROM reservations
@@ -137,6 +167,8 @@ export async function PATCH(request: Request) {
     if (typeof status !== "string" || !VALID_STATUSES.includes(status as (typeof VALID_STATUSES)[number])) {
       return Response.json({ error: "Invalid status" }, { status: 400 })
     }
+
+    await ensureReservationsTable()
 
     const updated = await sql`
       UPDATE reservations
@@ -169,6 +201,8 @@ export async function DELETE(request: Request) {
     if (!isValidId(id)) {
       return Response.json({ error: "Missing or invalid reservation ID" }, { status: 400 })
     }
+
+    await ensureReservationsTable()
 
     const deleted = await sql`
       DELETE FROM reservations
