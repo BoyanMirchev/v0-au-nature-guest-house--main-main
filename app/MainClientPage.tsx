@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 import Image from "next/image"
 import { SiteHeader } from "@/components/site-header"
+import { BookingModal } from "@/components/booking-modal"
 
 const experiences = [
   {
@@ -134,6 +135,7 @@ export default function MainClientPage() {
   const [guests, setGuests] = useState("2")
   const [selectedRoomId, setSelectedRoomId] = useState("standard")
   const [availabilityChecked, setAvailabilityChecked] = useState(false)
+  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false)
 
   const [today, setToday] = useState("")
 
@@ -221,12 +223,13 @@ export default function MainClientPage() {
               в сърцето на Троянския Балкан.
             </p>
 
-            <a
-              href="#booking"
+            <button
+              type="button"
+              onClick={() => setIsBookingModalOpen(true)}
               className="hero-rise hero-rise-4 inline-flex rounded-full bg-white px-9 py-4 text-xs font-semibold uppercase tracking-[0.25em] text-[#3A2A25] transition hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-xl"
             >
               Провери свободни дати
-            </a>
+            </button>
           </div>
         </div>
       </section>
@@ -351,12 +354,13 @@ export default function MainClientPage() {
                     {room.text}
                   </p>
 
-                  <a
-                    href="#booking"
-                    className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8A3E36]"
+                  <button
+                    type="button"
+                    onClick={() => setIsBookingModalOpen(true)}
+                    className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8A3E36] transition hover:opacity-70"
                   >
                     Запитване →
-                  </a>
+                  </button>
                 </div>
               </article>
             ))}
@@ -470,6 +474,11 @@ export default function MainClientPage() {
           </div>
         </div>
       </section>
+
+      <BookingModal
+        isOpen={isBookingModalOpen}
+        onClose={() => setIsBookingModalOpen(false)}
+      />
     </main>
   )
 }
