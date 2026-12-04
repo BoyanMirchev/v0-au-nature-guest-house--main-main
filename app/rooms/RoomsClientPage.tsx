@@ -1,7 +1,6 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
 import { useCallback, useEffect, useState } from "react"
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react"
 
@@ -199,13 +198,6 @@ function RoomCard({
         </h3>
 
         <div className="flex flex-wrap items-center gap-6">
-          <Link
-            href="/gallery"
-            className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8A3E36] transition hover:text-[#6C141C]"
-          >
-            Разгледайте →
-          </Link>
-
           <button
             type="button"
             onClick={() => {
